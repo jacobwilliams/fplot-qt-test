@@ -9,3 +9,26 @@ version = "0.1.0"
 [dependencies]
 gfortran = ">=16.2.0,<16.3"
 fpm = ">=0.13.0,<0.14"
+# qt-fortran: Qt 6 (from pyside6), a C++ compiler for its shim, and Python for tools/fpm_qt.py
+python = "3.13.*"
+pyside6 = ">=6.11.1,<7"
+[target.unix.dependencies]
+pkg-config = ">=0.29.2,<0.30"
+
+[target.osx.dependencies]
+cxx-compiler = ">=2.0.0,<3"
+
+# Linux: g++ matching gfortran (cxx-compiler would pull in an older gcc)
+[target.linux.dependencies]
+gxx = ">=16.2.0,<16.3"
+libgl-devel = "*"
+
+[target.win.dependencies]
+cxx-compiler = ">=2.0.0,<3"
+clangxx = "*"
+
+[tasks]
+# fetch the fpm dependencies (so build/dependencies/qt-fortran/tools/fpm_qt.py exists)
+update = "fpm update"
+build = { cmd = "python build/dependencies/qt-fortran/tools/fpm_qt.py build", depends-on = ["update"] }
+run = { cmd = "python build/dependencies/qt-fortran/tools/fpm_qt.py run", depends-on = ["update"] }
