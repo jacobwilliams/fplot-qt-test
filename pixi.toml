@@ -1,0 +1,11 @@
+[workspace]
+authors = ["Jacob Williams <jacobwilliams@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "fplot-qt-test"
+# macOS 26 or later: KosmicKrisp (the Vulkan driver vkframes uses) needs Metal 4
+platforms = ["osx-arm64", "win-64", "linux-aarch64"]
+version = "0.1.0"
+
+[dependencies]
+gfortran = ">=16.2.0,<16.3"
+fpm = ">=0.13.0,<0.14"

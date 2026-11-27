@@ -1,0 +1,24 @@
+name = "fplot-qt-test"
+author = "Jacob Williams"
+copyright  = "Copyright (c) 2026, Jacob Williams"
+license = "BSD-3"
+description = "tests"
+homepage = "https://github.com/jacobwilliams/fplot-qt-test"
+
+[build]
+auto-executables = true
+auto-examples = true
+auto-tests = true
+
+[dependencies]
+fplotlib = { git = "https://github.com/fortran-lang/fplotlib" }
+qt-fortran = { git = "https://github.com/jacobwilliams/qt-fortran" }
+
+[library]
+source-dir = "src"
+
+[install]
+library = false
+
+[preprocess]
+[preprocess.cpp]
